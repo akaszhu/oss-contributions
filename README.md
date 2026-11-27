@@ -1,6 +1,6 @@
 # akaszhu · open-source contributions
 
-A live dashboard of the pull requests I've opened to open-source projects
+"Patch's Workshop" — a live dashboard of the pull requests I've opened to open-source projects
 since **2026-11-27**, focused on AI/ML and LLM tooling.
 
 **Live page:** https://akaszhu.github.io/oss-contributions/

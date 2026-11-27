@@ -12,9 +12,14 @@
   const fmtDT = (iso) => `${fmtDate.format(new Date(iso))}, ${fmtTime.format(new Date(iso))} IST`;
   const longDay = (key) => new Intl.DateTimeFormat("en-IN", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date(key + "T00:00:00Z"));
   const addDays = (key, n) => { const d = new Date(key + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-  const avatar = (org) => `https://github.com/${encodeURIComponent(org)}.png?size=48`;
+  const plural = (n, a, b) => `${n} ${n === 1 ? a : b || a + "s"}`;
+  // deterministic small tilt per item so cards look hand-hung, not random on each render
+  const tilt = (seed, max = 1.6) => { let h = 0; for (const c of String(seed)) h = (h * 31 + c.charCodeAt(0)) | 0; return (((h % 1000) / 1000) * 2 - 1) * max; };
+  const initials = (name) => name.replace(/[^a-z0-9]+/gi, " ").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
+  const ownerImg = (org) =>
+    `<img src="https://github.com/${encodeURIComponent(org)}.png?size=48" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'initials',textContent:'${initials(org)}'}))">`;
 
-  let state = { since: "2026-11-27", prs: [], filter: "all" };
+  const state = { since: "2026-11-27", prs: [] };
 
   function fromSearch(items) {
     return items
@@ -26,26 +31,24 @@
           repo, org, number: it.number, title: it.title, url: it.html_url,
           status: merged_at ? "merged" : it.state === "closed" ? "closed" : "open",
           draft: !!it.draft, created_at: it.created_at, merged_at, closed_at: it.closed_at,
-          comments: it.comments || 0,
         };
       })
       .filter((p) => p.org.toLowerCase() !== USER.toLowerCase())
       .sort((a, b) => b.created_at.localeCompare(a.created_at));
   }
 
+  function setSource(kind, text) { $("#source-dot").className = "dot " + kind; $("#source").textContent = text; }
+
   async function load() {
     let snap = null;
-    try {
-      const r = await fetch("data/prs.json", { cache: "no-store" });
-      if (r.ok) snap = await r.json();
-    } catch (_) {}
+    try { const r = await fetch("data/prs.json", { cache: "no-store" }); if (r.ok) snap = await r.json(); } catch (_) {}
     if (snap) {
       state.since = snap.since || state.since;
       state.prs = snap.prs || [];
-      setSource("snap", `Snapshot updated ${fmtDT(snap.generated_at)}`);
+      setSource("snap", `Logbook copied ${fmtDT(snap.generated_at)}`);
       render();
     }
-    // Live refresh from the public search API (60 req/hr unauthenticated); fall back silently.
+    // Live refresh from the public search API (unauthenticated, rate-limited); keep the snapshot on failure.
     try {
       const q = `author:${USER} is:pr created:>=${state.since} -user:${USER}`;
       let items = [], page = 1;
@@ -58,35 +61,16 @@
         page++;
       }
       state.prs = fromSearch(items);
-      setSource("live", `Live from GitHub · ${fmtDT(new Date().toISOString())}`);
+      setSource("live", `Fresh off GitHub · ${fmtDT(new Date().toISOString())}`);
       render();
     } catch (e) {
-      if (!snap) setSource("", "Couldn't load data right now — try again in a minute.");
+      if (!snap) { setSource("", "Couldn't reach the lumber yard (GitHub). Try again in a minute."); render(); }
     }
   }
 
-  function setSource(kind, text) {
-    $("#source-dot").className = "dot " + kind;
-    $("#source").textContent = text;
-  }
-
   function render() {
-    $("#since").textContent = longDay(state.since);
-    renderStats();
-    renderHeatmap();
-    renderTimeline();
-    renderRepos();
-    renderPRs();
-  }
-
-  function countUp(el, to, suffix = "") {
-    const from = 0, dur = 900, t0 = performance.now();
-    const step = (t) => {
-      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = Math.round(from + (to - from) * e) + suffix;
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    $("#since").textContent = fmtDate.format(new Date(state.since + "T12:00:00+05:30"));
+    renderStats(); renderHeatmap(); renderShelves(); renderLog(); renderHouses();
   }
 
   function renderStats() {
@@ -97,76 +81,90 @@
     const resolved = merged + closed;
     const repos = new Set(p.map((x) => x.repo)).size;
     const orgs = new Set(p.map((x) => x.org)).size;
-    const items = [
-      ["PRs opened", p.length, "", `since ${fmtDate.format(new Date(state.since + "T12:00:00+05:30"))}`, "var(--cyan)"],
-      ["Merged", merged, "", "landed upstream", "var(--violet)"],
-      ["Open", open, "", "in review", "var(--green)"],
-      ["Closed", closed, "", "not merged", "var(--red)"],
-      ["Merge rate", resolved ? Math.round((merged / resolved) * 100) : null, "%", resolved ? `of ${resolved} resolved` : "none resolved yet", "var(--amber)"],
-      ["Repos", repos, "", `across ${orgs} org${orgs === 1 ? "" : "s"}`, "#f472b6"],
+    const tags = [
+      ["Boards fixed", p.length, "PRs opened", "var(--walnut)"],
+      ["Hung on the pegboard", merged, "merged", "var(--green)"],
+      ["Clamped & drying", open, "open, in review", "#9a6a1f"],
+      ["Offcuts", closed, "closed unmerged", "var(--rust)"],
+      ["Fit rate", resolved ? Math.round((merged / resolved) * 100) + "%" : "—", resolved ? `merged of ${resolved} resolved` : "nothing resolved yet", "#7a5a1e"],
+      ["Houses visited", repos, `repos in ${plural(orgs, "org")}`, "#6e4524"],
     ];
-    const box = $("#stats");
-    box.innerHTML = items.map(([k, , , s, c]) => `<div class="stat reveal" style="--accent:${c}"><div class="k">${k}</div><div class="n">0</div><div class="s">${esc(s)}</div></div>`).join("");
-    box.querySelectorAll(".n").forEach((el, i) => {
-      const [, v, suf] = items[i];
-      if (v === null) el.textContent = "—"; else countUp(el, v, suf);
-    });
-    observe();
+    $("#stats").innerHTML = tags.map(([k, n, s, c], i) =>
+      `<div class="tag" style="--c:${c};--r:${[-1.5, 1, -0.6, 1.4, -1.1, 0.7][i]}deg"><div class="k">${esc(k)}</div><div class="n">${esc(n)}</div><div class="s">${esc(s)}</div></div>`).join("");
+    $("#c-merged").textContent = merged; $("#c-open").textContent = open; $("#c-closed").textContent = closed;
   }
 
-  function dayCounts() {
+  function renderHeatmap() {
     const opened = {}, merged = {};
     for (const p of state.prs) {
       const d = istDay(p.created_at); opened[d] = (opened[d] || 0) + 1;
       if (p.merged_at) { const m = istDay(p.merged_at); merged[m] = (merged[m] || 0) + 1; }
     }
-    return { opened, merged };
-  }
-
-  function renderHeatmap() {
-    const { opened, merged } = dayCounts();
     const today = istDay(new Date().toISOString());
-    const sinceDow = new Date(state.since + "T00:00:00Z").getUTCDay();
-    const start = addDays(state.since, -sinceDow); // Sunday on/before start
+    const start = addDays(state.since, -new Date(state.since + "T00:00:00Z").getUTCDay());
     let end = addDays(start, 26 * 7 - 1);
-    if (today > end) { const td = new Date(today + "T00:00:00Z").getUTCDay(); end = addDays(today, 6 - td); }
+    if (today > end) end = addDays(today, 6 - new Date(today + "T00:00:00Z").getUTCDay());
     const lvl = (n) => (n <= 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : n <= 4 ? 3 : 4);
-    let html = "", col = 0, lastMonth = "";
-    html += `<div class="mlab" style="grid-column:1"></div>`;
+    let html = `<div class="mlab" style="grid-column:1"></div>`, lastMonth = "";
     ["", "Mon", "", "Wed", "", "Fri", ""].forEach((l, i) => (html += `<div class="dlab" style="grid-column:1;grid-row:${i + 2}">${l}</div>`));
     let i = 0;
     for (let d = start; d <= end; d = addDays(d, 1), i++) {
-      const dow = i % 7; col = Math.floor(i / 7) + 2;
+      const dow = i % 7, col = Math.floor(i / 7) + 2;
       if (dow === 0) {
         const m = new Date(d + "T00:00:00Z").toLocaleString("en", { month: "short", timeZone: "UTC" });
         if (m !== lastMonth) { html += `<div class="mlab" style="grid-column:${col}">${m}</div>`; lastMonth = m; }
       }
       const o = opened[d] || 0, mg = merged[d] || 0;
-      let cls = "cell";
-      if (d < state.since) cls += " before";
-      else if (d > today) cls += " future";
-      else cls += " l" + lvl(o);
-      if (mg) cls += " m";
+      let cls = "cell", tip;
+      if (d < state.since) { cls += " before"; tip = `${longDay(d)} · before the bench opened`; }
+      else if (d > today) { cls += " future"; tip = `${longDay(d)} · not cut yet`; }
+      else { cls += " g" + lvl(o); tip = `${longDay(d)} · ${plural(o, "board")} shipped · ${mg} hung`; }
+      if (mg) cls += " knot";
       if (d === today) cls += " today";
-      const tip = d < state.since ? `${longDay(d)} · before tracking` : d > today ? `${longDay(d)} · upcoming` : `${longDay(d)} · ${o} opened · ${mg} merged`;
-      html += `<div class="${cls}" style="grid-column:${col};grid-row:${dow + 2};animation-delay:${Math.min(i * 4, 900)}ms" data-tip="${esc(tip)}"></div>`;
+      html += `<div class="${cls}" style="grid-column:${col};grid-row:${dow + 2}" data-tip="${esc(tip)}"></div>`;
     }
     $("#heatmap").innerHTML = html;
 
-    // streaks of days with at least one PR opened (IST days)
     let cur = 0, d = opened[today] ? today : addDays(today, -1);
     while (d >= state.since && opened[d]) { cur++; d = addDays(d, -1); }
     let best = 0, run = 0;
     for (let x = state.since; x <= today; x = addDays(x, 1)) { run = opened[x] ? run + 1 : 0; best = Math.max(best, run); }
-    const active = Object.keys(opened).length;
     const tracked = Math.max(1, Math.round((new Date(today) - new Date(state.since)) / 864e5) + 1);
     $("#streaks").innerHTML =
-      `<span class="pill">🔥 Current streak <b>${cur}</b> day${cur === 1 ? "" : "s"}</span>` +
-      `<span class="pill">Longest <b>${best}</b></span>` +
-      `<span class="pill">Active days <b>${active}</b> / ${tracked}</span>`;
+      `<span class="chip">🔨 <b>${cur}</b> ${cur === 1 ? "day" : "days"} at the bench in a row</span>` +
+      `<span class="chip">Longest run <b>${best}</b></span>` +
+      `<span class="chip">Days at the bench <b>${Object.keys(opened).length}</b> / ${tracked}</span>`;
   }
 
-  function renderTimeline() {
+  const CLAMP = `<svg class="clamp" viewBox="0 0 46 34" aria-hidden="true"><path d="M4 4h30v7H11v12h23v7H4z" fill="#c8552d" stroke="#2a1a10" stroke-width="2"/><rect x="31" y="2" width="4" height="30" fill="#7d8a93" stroke="#2a1a10" stroke-width="1.5"/><rect x="36" y="13" width="9" height="8" rx="2" fill="#2a1a10"/></svg>`;
+  const STRING = `<svg class="string" viewBox="0 0 70 26" aria-hidden="true"><path d="M35 2L4 25M35 2l31 23" stroke="#2a1a10" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+
+  function card(p, extra = "") {
+    const label = { open: "Clamped", merged: "Merged", closed: "Offcut" }[p.status];
+    const dates = [`Opened ${fmtDT(p.created_at)}`];
+    if (p.merged_at) dates.push(`Merged ${fmtDT(p.merged_at)}`);
+    else if (p.status === "closed" && p.closed_at) dates.push(`Closed ${fmtDT(p.closed_at)}`);
+    return `<a class="card" href="${esc(p.url)}" target="_blank" rel="noopener">${extra}
+      <div class="top">${ownerImg(p.org)}<span>${esc(p.repo)}</span><span class="num">#${p.number}</span></div>
+      <div class="t">${fmtTitle(p.title)}</div>
+      <div class="bot"><span class="badge ${p.status}">${label}</span>${p.draft ? `<span class="badge draft">Draft</span>` : ""}${dates.map((d) => `<span>${d}</span>`).join("")}</div></a>`;
+  }
+
+  function renderShelves() {
+    const by = (s) => state.prs.filter((p) => p.status === s);
+    const merged = by("merged"), open = by("open"), closed = by("closed");
+    $("#merged").innerHTML = merged.length
+      ? merged.map((p) => `<div class="hang" style="--r:${tilt(p.url).toFixed(2)}deg">${STRING}${card(p)}</div>`).join("")
+      : `<div class="empty">Nothing on the pegboard yet. Glue's still setting.</div>`;
+    $("#open").innerHTML = open.length
+      ? open.map((p) => card(p, CLAMP)).join("")
+      : `<div class="empty">Rack's empty. Every clamp is free.</div>`;
+    $("#closed").innerHTML = closed.length
+      ? closed.map((p) => card(p).replace('class="card"', `class="card" style="--r:${tilt(p.url, 1.1).toFixed(2)}deg"`)).join("")
+      : `<div class="empty">Offcut bin's empty. Nothing wasted so far.</div>`;
+  }
+
+  function renderLog() {
     const days = {};
     const push = (iso, kind, p) => { const k = istDay(iso); (days[k] = days[k] || []).push({ iso, kind, p }); };
     for (const p of state.prs) {
@@ -175,69 +173,43 @@
       else if (p.status === "closed" && p.closed_at) push(p.closed_at, "closed", p);
     }
     const keys = Object.keys(days).sort().reverse();
-    if (!keys.length) { $("#timeline").innerHTML = `<li><div class="empty">No activity yet.</div></li>`; return; }
-    const icon = { opened: "🟢", merged: "🟣", closed: "🔴" };
+    if (!keys.length) { $("#timeline").innerHTML = `<div class="empty">Logbook's blank. Kettle's on.</div>`; return; }
+    const link = (p) => `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.repo.split("/")[1])} #${p.number}</a>`;
+    const say = {
+      opened: (p) => `Clamped a fix into ${link(p)}.`,
+      merged: (p) => `Hung ${link(p)} on the pegboard. It holds.`,
+      closed: (p) => `Tossed ${link(p)} in the offcut bin. Measure twice next time.`,
+    };
     $("#timeline").innerHTML = keys.map((k) => {
-      const ev = days[k].sort((a, b) => b.iso.localeCompare(a.iso));
+      const ev = days[k].sort((a, b) => a.iso.localeCompare(b.iso));
       const n = (kind) => ev.filter((e) => e.kind === kind).length;
-      const summary = ["opened", "merged", "closed"].filter(n).map((x) => `${n(x)} ${x}`).join(" · ");
-      return `<li><div class="day">${longDay(k)}<span class="cnt">${summary}</span></div>` +
-        ev.map((e) => `<div class="ev"><time>${fmtTime.format(new Date(e.iso))}</time><span>${icon[e.kind]} ${e.kind} <a href="${esc(e.p.url)}" target="_blank" rel="noopener">${esc(e.p.repo)}#${e.p.number}</a></span></div>`).join("") +
-        `</li>`;
+      const sum = [n("opened") && plural(n("opened"), "board") + " in", n("merged") && n("merged") + " hung", n("closed") && plural(n("closed"), "offcut")].filter(Boolean).join(" · ");
+      return `<article class="page" style="--r:${tilt(k, 0.9).toFixed(2)}deg"><div class="day">${longDay(k)}<span class="sum">${sum}</span></div>` +
+        ev.map((e) => `<div class="ev"><time>${fmtTime.format(new Date(e.iso))}</time><span>${say[e.kind](e.p)}</span></div>`).join("") + `</article>`;
     }).join("");
   }
 
-  function renderRepos() {
+  function renderHouses() {
     const orgs = {};
     for (const p of state.prs) {
-      const o = (orgs[p.org] = orgs[p.org] || { n: 0, merged: 0, open: 0, closed: 0, repos: {} });
-      o.n++; o[p.status]++;
+      const o = (orgs[p.org] = orgs[p.org] || { n: 0, merged: 0, repos: {} });
+      o.n++; if (p.status === "merged") o.merged++;
       o.repos[p.repo] = (o.repos[p.repo] || 0) + 1;
     }
     const list = Object.entries(orgs).sort((a, b) => b[1].n - a[1].n);
-    if (!list.length) { $("#repos").innerHTML = `<div class="empty">No PRs yet.</div>`; return; }
-    $("#repos").innerHTML = list.map(([org, o]) => {
-      const w = (x) => ((x / o.n) * 100).toFixed(1);
-      return `<div class="org"><div class="org-head"><img src="${avatar(org)}" alt="" loading="lazy"><a href="https://github.com/${esc(org)}" target="_blank" rel="noopener">${esc(org)}</a><span class="c">${o.n} PR${o.n === 1 ? "" : "s"} · ${o.merged} merged</span></div>
-        <div class="bar"><span class="bm" data-w="${w(o.merged)}"></span><span class="bo" data-w="${w(o.open)}"></span><span class="bc" data-w="${w(o.closed)}"></span></div>
-        ${Object.entries(o.repos).sort((a, b) => b[1] - a[1]).map(([r, n]) => `<div class="repo-row"><a href="https://github.com/${esc(r)}" target="_blank" rel="noopener">${esc(r.split("/")[1])}</a><span>${n}</span></div>`).join("")}</div>`;
-    }).join("") + `<div class="legend"><i style="background:var(--violet)"></i>merged <i style="background:var(--green);margin-left:8px"></i>open <i style="background:var(--red);margin-left:8px"></i>closed</div>`;
-    requestAnimationFrame(() => setTimeout(() => document.querySelectorAll(".bar span").forEach((s) => (s.style.width = s.dataset.w + "%")), 60));
+    if (!list.length) { $("#repos").innerHTML = `<div class="empty">No house calls yet. Toolbox is packed.</div>`; return; }
+    const ROOF = `<svg viewBox="0 0 62 58" aria-hidden="true"><path d="M31 3L3 26h7v29h42V26h7z" fill="#c9955a" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round"/><path d="M3 26L31 3l28 23" fill="none" stroke="#b4472a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+    $("#repos").innerHTML = list.map(([org, o]) =>
+      `<div class="house"><div class="roof">${ROOF}${ownerImg(org)}</div><div>
+        <h3><a href="https://github.com/${esc(org)}" target="_blank" rel="noopener">${esc(org)}</a></h3>
+        <div class="s">${plural(o.n, "board")} fixed · ${o.merged} hung · ${plural(Object.keys(o.repos).length, "room")}</div>
+        <ul class="rooms">${Object.entries(o.repos).sort((a, b) => b[1] - a[1]).map(([r, n]) => `<li><a href="https://github.com/${esc(r)}" target="_blank" rel="noopener">${esc(r.split("/")[1])} · ${n}</a></li>`).join("")}</ul>
+      </div></div>`).join("");
   }
 
-  function renderPRs() {
-    const list = state.prs.filter((p) => state.filter === "all" || p.status === state.filter);
-    if (!list.length) { $("#prs").innerHTML = `<div class="empty">Nothing ${state.filter === "all" ? "" : state.filter + " "}yet.</div>`; return; }
-    $("#prs").innerHTML = list.map((p) => {
-      const label = { open: "● Open", merged: "⮌ Merged", closed: "✕ Closed" }[p.status];
-      const dates = [`Opened ${fmtDT(p.created_at)}`];
-      if (p.merged_at) dates.push(`Merged ${fmtDT(p.merged_at)}`);
-      else if (p.status === "closed" && p.closed_at) dates.push(`Closed ${fmtDT(p.closed_at)}`);
-      return `<a class="pr" href="${esc(p.url)}" target="_blank" rel="noopener">
-        <div class="top"><img src="${avatar(p.org)}" alt="" loading="lazy"><span>${esc(p.repo)}</span><span class="num">#${p.number}</span></div>
-        <div class="t">${fmtTitle(p.title)}</div>
-        <div class="bot"><span class="badge ${p.status}">${label}</span>${p.draft ? `<span class="badge draft">Draft</span>` : ""}${dates.map((d) => `<span>${d}</span>`).join("")}</div>
-      </a>`;
-    }).join("");
-  }
-
-  $("#filters").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    state.filter = b.dataset.f;
-    document.querySelectorAll("#filters button").forEach((x) => x.classList.toggle("on", x === b));
-    renderPRs();
-  });
-
-  // tooltip for heatmap cells
   const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; document.body.appendChild(tip);
   document.addEventListener("mouseover", (e) => { const c = e.target.closest("[data-tip]"); if (!c) { tip.hidden = true; return; } tip.textContent = c.dataset.tip; tip.hidden = false; });
   document.addEventListener("mousemove", (e) => { if (!tip.hidden) { tip.style.left = e.clientX + 12 + "px"; tip.style.top = e.clientY + 14 + "px"; } });
 
-  let io;
-  function observe() {
-    io = io || new IntersectionObserver((es) => es.forEach((x) => x.isIntersecting && (x.target.classList.add("in"), io.unobserve(x.target))), { threshold: 0.08 });
-    document.querySelectorAll(".reveal:not(.in)").forEach((el) => io.observe(el));
-  }
-  observe();
   load();
 })();

@@ -3,69 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>akaszhu · Open-source contributions</title>
-<meta name="description" content="Live tracker of akaszhu's open-source pull requests in AI/ML and LLM tooling.">
+<title>Patch's Workshop · @akaszhu's open-source fixes</title>
+<meta name="description" content="Patch, the code carpenter: small, load-bearing fixes to open-source AI/ML and LLM-tooling repos by @akaszhu.">
+<meta name="theme-color" content="#2a1a10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Stardos+Stencil:wght@400;700&family=Caveat:wght@500;700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="bg-glow" aria-hidden="true"></div>
 <main class="wrap">
-  <header class="hero reveal">
-    <a class="avatar" href="https://github.com/akaszhu" target="_blank" rel="noopener">
-      <img src="https://github.com/akaszhu.png?size=160" alt="akaszhu avatar" width="80" height="80">
-    </a>
-    <div>
-      <p class="eyebrow">Open-source contribution log</p>
-      <h1><a href="https://github.com/akaszhu" target="_blank" rel="noopener">@akaszhu</a> <span class="grad">ships PRs</span></h1>
-      <p class="sub">Merge-worthy fixes to AI/ML and LLM-tooling projects, tracked every day since <b id="since">2026-11-27</b>.</p>
-      <p class="meta"><span id="source-dot" class="dot"></span><span id="source">Loading…</span></p>
+
+  <header class="hero plank">
+    <svg class="patch" viewBox="0 0 160 160" role="img" aria-labelledby="patch-t">
+      <title id="patch-t">Patch, a friendly carpenter with a cap, beard, pencil and hammer</title>
+      <circle cx="80" cy="80" r="76" fill="#f3e3c3" stroke="#5a3a20" stroke-width="5"/>
+      <circle cx="80" cy="80" r="66" fill="none" stroke="#c99a5b" stroke-width="2" stroke-dasharray="4 6"/>
+      <!-- hammer behind -->
+      <g transform="rotate(-35 118 112)">
+        <rect x="114" y="80" width="8" height="58" rx="3" fill="#a86b32" stroke="#4a2c14" stroke-width="3"/>
+        <rect x="100" y="70" width="36" height="16" rx="4" fill="#7d8a93" stroke="#3b4248" stroke-width="3"/>
+      </g>
+      <!-- body / overalls -->
+      <path d="M40 140c4-26 20-38 40-38s36 12 40 38z" fill="#3f6b5a" stroke="#2a1a10" stroke-width="4"/>
+      <path d="M62 112h36v28H62z" fill="#4f8470" stroke="#2a1a10" stroke-width="3"/>
+      <circle cx="66" cy="118" r="3" fill="#e8c27a"/><circle cx="94" cy="118" r="3" fill="#e8c27a"/>
+      <!-- head -->
+      <circle cx="80" cy="74" r="26" fill="#e9b98d" stroke="#2a1a10" stroke-width="4"/>
+      <!-- beard -->
+      <path d="M56 78c2 20 14 28 24 28s22-8 24-28c-6 6-14 8-24 8s-18-2-24-8z" fill="#8a4f24" stroke="#2a1a10" stroke-width="3"/>
+      <!-- smile -->
+      <path d="M71 86q9 7 18 0" fill="none" stroke="#2a1a10" stroke-width="3" stroke-linecap="round"/>
+      <!-- eyes -->
+      <circle cx="71" cy="72" r="3.4" fill="#2a1a10"/><circle cx="89" cy="72" r="3.4" fill="#2a1a10"/>
+      <circle cx="64" cy="80" r="3.5" fill="#e88b6a" opacity=".55"/><circle cx="96" cy="80" r="3.5" fill="#e88b6a" opacity=".55"/>
+      <!-- cap -->
+      <path d="M53 64c0-18 12-28 27-28s27 10 27 28z" fill="#c8552d" stroke="#2a1a10" stroke-width="4"/>
+      <path d="M50 64h56" stroke="#2a1a10" stroke-width="5" stroke-linecap="round"/>
+      <!-- pencil behind ear -->
+      <g transform="rotate(-20 108 62)">
+        <rect x="100" y="58" width="22" height="6" fill="#f2c94c" stroke="#2a1a10" stroke-width="2"/>
+        <path d="M122 58l7 3-7 3z" fill="#e9b98d" stroke="#2a1a10" stroke-width="2"/>
+      </g>
+    </svg>
+    <div class="hero-text">
+      <p class="eyebrow">Open-source repair log of
+        <a class="who" href="https://github.com/akaszhu" target="_blank" rel="noopener">
+          <img src="https://github.com/akaszhu.png?size=64" alt="" width="22" height="22" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'initials',textContent:'AK'}))">@akaszhu</a>
+      </p>
+      <h1>Patch's Workshop</h1>
+      <p class="tagline">Small fixes. Load-bearing.</p>
+      <p class="sub">I don't build houses. I make them stop creaking.</p>
+      <p class="meta"><span id="source-dot" class="dot"></span><span id="source">Sharpening pencils…</span> · bench opened <b id="since">27 Nov 2026</b></p>
     </div>
   </header>
 
-  <section class="stats" id="stats" aria-label="Headline stats"></section>
+  <section class="tags" id="stats" aria-label="Workshop tally"></section>
 
-  <section class="card reveal" aria-labelledby="h-heat">
-    <div class="card-head">
-      <h2 id="h-heat">Daily activity</h2>
-      <div class="streaks" id="streaks"></div>
+  <section class="panel" aria-labelledby="h-heat">
+    <div class="panel-head">
+      <h2 id="h-heat">The grain</h2>
+      <div class="chips" id="streaks"></div>
     </div>
+    <p class="hint">One square per day (IST). The darker the wood, the more boards I shipped. A knot marks a day something got merged.</p>
     <div class="heat-scroll"><div class="heatmap" id="heatmap"></div></div>
     <div class="legend">
-      <span>Less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More</span>
-      <span class="legend-merged"><i class="lm"></i>has a merge</span>
+      <span>Pale</span><i class="g0"></i><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><span>Dark</span>
+      <span class="legend-knot"><i class="knot-i"></i>merged that day</span>
     </div>
   </section>
 
-  <div class="grid2">
-    <section class="card reveal" aria-labelledby="h-time">
-      <h2 id="h-time">Timeline</h2>
-      <ol class="timeline" id="timeline"></ol>
+  <section class="pegboard" aria-labelledby="h-peg">
+    <h2 id="h-peg" class="sign">Hung on the pegboard <span class="count" id="c-merged"></span></h2>
+    <p class="hint light">Finished pieces: merged upstream and holding weight.</p>
+    <div class="hung" id="merged"></div>
+  </section>
+
+  <div class="two">
+    <section class="panel rack-panel" aria-labelledby="h-rack">
+      <h2 id="h-rack">Drying rack <span class="count" id="c-open"></span></h2>
+      <p class="hint">Clamped &amp; drying: open PRs waiting on review.</p>
+      <div class="rack" id="open"></div>
     </section>
-    <section class="card reveal" aria-labelledby="h-repos">
-      <h2 id="h-repos">Where the PRs go</h2>
+    <section class="panel" aria-labelledby="h-bin">
+      <h2 id="h-bin">Offcut bin <span class="count" id="c-closed"></span></h2>
+      <p class="hint">Closed without merging. Still good kindling for the next one.</p>
+      <div class="bin" id="closed"></div>
+    </section>
+  </div>
+
+  <div class="two">
+    <section class="panel cork" aria-labelledby="h-log">
+      <h2 id="h-log">Workshop logbook</h2>
+      <div class="log" id="timeline"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-houses">
+      <h2 id="h-houses">Houses visited</h2>
       <div id="repos"></div>
     </section>
   </div>
 
-  <section class="card reveal" aria-labelledby="h-prs">
-    <div class="card-head">
-      <h2 id="h-prs">Pull requests</h2>
-      <div class="filters" id="filters" role="tablist">
-        <button data-f="all" class="on">All</button>
-        <button data-f="open">Open</button>
-        <button data-f="merged">Merged</button>
-        <button data-f="closed">Closed</button>
-      </div>
-    </div>
-    <div class="prs" id="prs"></div>
-  </section>
-
   <footer class="foot">
-    Real data from the GitHub search API · refreshed every 3 hours by GitHub Actions · times in IST ·
-    <a href="https://github.com/akaszhu/oss-contributions" target="_blank" rel="noopener">source</a>
+    Real GitHub data from the search API · refreshed every 3 hours by GitHub Actions · times in IST ·
+    <a href="https://github.com/akaszhu/oss-contributions" target="_blank" rel="noopener">see the blueprints</a>
   </footer>
 </main>
 <script src="app.js"></script>
