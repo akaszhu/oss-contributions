@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>akaszhu · Open-source contributions</title>
+<meta name="description" content="Live tracker of akaszhu's open-source pull requests in AI/ML and LLM tooling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+<main class="wrap">
+  <header class="hero reveal">
+    <a class="avatar" href="https://github.com/akaszhu" target="_blank" rel="noopener">
+      <img src="https://github.com/akaszhu.png?size=160" alt="akaszhu avatar" width="80" height="80">
+    </a>
+    <div>
+      <p class="eyebrow">Open-source contribution log</p>
+      <h1><a href="https://github.com/akaszhu" target="_blank" rel="noopener">@akaszhu</a> <span class="grad">ships PRs</span></h1>
+      <p class="sub">Merge-worthy fixes to AI/ML and LLM-tooling projects, tracked every day since <b id="since">2026-11-27</b>.</p>
+      <p class="meta"><span id="source-dot" class="dot"></span><span id="source">Loading…</span></p>
+    </div>
+  </header>
+
+  <section class="stats" id="stats" aria-label="Headline stats"></section>
+
+  <section class="card reveal" aria-labelledby="h-heat">
+    <div class="card-head">
+      <h2 id="h-heat">Daily activity</h2>
+      <div class="streaks" id="streaks"></div>
+    </div>
+    <div class="heat-scroll"><div class="heatmap" id="heatmap"></div></div>
+    <div class="legend">
+      <span>Less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More</span>
+      <span class="legend-merged"><i class="lm"></i>has a merge</span>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="card reveal" aria-labelledby="h-time">
+      <h2 id="h-time">Timeline</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+    <section class="card reveal" aria-labelledby="h-repos">
+      <h2 id="h-repos">Where the PRs go</h2>
+      <div id="repos"></div>
+    </section>
+  </div>
+
+  <section class="card reveal" aria-labelledby="h-prs">
+    <div class="card-head">
+      <h2 id="h-prs">Pull requests</h2>
+      <div class="filters" id="filters" role="tablist">
+        <button data-f="all" class="on">All</button>
+        <button data-f="open">Open</button>
+        <button data-f="merged">Merged</button>
+        <button data-f="closed">Closed</button>
+      </div>
+    </div>
+    <div class="prs" id="prs"></div>
+  </section>
+
+  <footer class="foot">
+    Real data from the GitHub search API · refreshed every 3 hours by GitHub Actions · times in IST ·
+    <a href="https://github.com/akaszhu/oss-contributions" target="_blank" rel="noopener">source</a>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

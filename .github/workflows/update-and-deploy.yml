@@ -1,0 +1,62 @@
+name: Update data and deploy Pages
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # every 3 hours (UTC), at :17 past
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch PRs from the GitHub search API
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/fetch_prs.py
+      - name: Validate JSON
+        run: python3 -c "import json; d=json.load(open('data/prs.json')); assert isinstance(d['prs'], list); print(d['total'], 'PRs')"
+      - name: Commit data if PRs changed
+        run: |
+          # ignore the timestamp-only change so we don't commit every run
+          if git diff --quiet -I '"generated_at"' -- data/prs.json; then
+            echo "No PR changes."
+            git checkout -- data/prs.json
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/prs.json
+            git commit -m "data: refresh PRs ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git push
+          fi
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
