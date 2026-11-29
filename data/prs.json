@@ -2,9 +2,24 @@
   "user": "akaszhu",
   "since": "2026-11-27",
   "query": "author:akaszhu is:pr created:>=2026-11-27 -user:akaszhu",
-  "generated_at": "2026-11-29T11:54:43Z",
-  "total": 9,
+  "generated_at": "2026-11-29T20:29:49Z",
+  "total": 10,
   "prs": [
+    {
+      "repo": "huggingface/candle",
+      "org": "huggingface",
+      "number": 4186,
+      "title": "gguf: reject duplicate metadata keys and tensor names",
+      "url": "https://github.com/huggingface/candle/pull/4186",
+      "status": "open",
+      "draft": false,
+      "created_at": "2026-11-29T15:54:12Z",
+      "merged_at": null,
+      "closed_at": null,
+      "updated_at": "2026-11-29T15:54:12Z",
+      "comments": 0,
+      "labels": []
+    },
     {
       "repo": "langchain-ai/langchain-academy",
       "org": "langchain-ai",
