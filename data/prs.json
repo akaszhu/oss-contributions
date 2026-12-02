@@ -2,7 +2,7 @@
   "user": "akaszhu",
   "since": "2026-11-27",
   "query": "author:akaszhu is:pr created:>=2026-11-27 -user:akaszhu",
-  "generated_at": "2026-12-01T05:47:09Z",
+  "generated_at": "2026-12-02T02:24:07Z",
   "total": 13,
   "prs": [
     {
@@ -114,15 +114,15 @@
       "repo": "run-llama/liteparse",
       "org": "run-llama",
       "number": 672,
-      "title": "Keep left-to-right lines in order in /Direction /R2L documents",
+      "title": "fix: keep left-to-right lines in order in /Direction /R2L documents",
       "url": "https://github.com/run-llama/liteparse/pull/672",
       "status": "open",
       "draft": false,
       "created_at": "2026-11-28T12:44:44Z",
       "merged_at": null,
       "closed_at": null,
-      "updated_at": "2026-11-28T12:44:44Z",
-      "comments": 0,
+      "updated_at": "2026-12-01T17:47:27Z",
+      "comments": 1,
       "labels": []
     },
     {
