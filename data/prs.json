@@ -2,9 +2,26 @@
   "user": "akaszhu",
   "since": "2026-11-27",
   "query": "author:akaszhu is:pr created:>=2026-11-27 -user:akaszhu",
-  "generated_at": "2026-12-02T02:24:07Z",
-  "total": 13,
+  "generated_at": "2026-12-03T02:12:36Z",
+  "total": 14,
   "prs": [
+    {
+      "repo": "langchain-ai/langchainjs",
+      "org": "langchain-ai",
+      "number": 12403,
+      "title": "fix(openai): reject Responses streams that report response.failed or error",
+      "url": "https://github.com/langchain-ai/langchainjs/pull/12403",
+      "status": "open",
+      "draft": false,
+      "created_at": "2026-12-02T11:55:18Z",
+      "merged_at": null,
+      "closed_at": null,
+      "updated_at": "2026-12-02T11:55:41Z",
+      "comments": 1,
+      "labels": [
+        "pkg:@langchain/openai"
+      ]
+    },
     {
       "repo": "langchain-ai/deepagentsjs",
       "org": "langchain-ai",
@@ -26,12 +43,12 @@
       "number": 933,
       "title": "Make terminal renderer tests independent of TERM",
       "url": "https://github.com/huggingface/speech-to-speech/pull/933",
-      "status": "open",
+      "status": "merged",
       "draft": false,
       "created_at": "2026-11-30T16:05:43Z",
-      "merged_at": null,
-      "closed_at": null,
-      "updated_at": "2026-11-30T16:05:43Z",
+      "merged_at": "2026-12-02T21:08:08Z",
+      "closed_at": "2026-12-02T21:08:08Z",
+      "updated_at": "2026-12-02T21:08:09Z",
       "comments": 0,
       "labels": []
     },
@@ -116,13 +133,13 @@
       "number": 672,
       "title": "fix: keep left-to-right lines in order in /Direction /R2L documents",
       "url": "https://github.com/run-llama/liteparse/pull/672",
-      "status": "open",
+      "status": "merged",
       "draft": false,
       "created_at": "2026-11-28T12:44:44Z",
-      "merged_at": null,
-      "closed_at": null,
-      "updated_at": "2026-12-01T17:47:27Z",
-      "comments": 1,
+      "merged_at": "2026-12-02T22:44:20Z",
+      "closed_at": "2026-12-02T22:44:20Z",
+      "updated_at": "2026-12-02T22:44:21Z",
+      "comments": 2,
       "labels": []
     },
     {
@@ -131,14 +148,17 @@
       "number": 671,
       "title": "Don't defer a left-only item that a snapped item follows on its line",
       "url": "https://github.com/run-llama/liteparse/pull/671",
-      "status": "open",
+      "status": "merged",
       "draft": false,
       "created_at": "2026-11-28T12:09:13Z",
-      "merged_at": null,
-      "closed_at": null,
-      "updated_at": "2026-11-28T12:09:13Z",
+      "merged_at": "2026-12-02T23:03:01Z",
+      "closed_at": "2026-12-02T23:03:01Z",
+      "updated_at": "2026-12-02T23:03:01Z",
       "comments": 0,
-      "labels": []
+      "labels": [
+        "output-changed",
+        "output-approved"
+      ]
     },
     {
       "repo": "run-llama/liteparse",
@@ -151,7 +171,7 @@
       "created_at": "2026-11-28T04:27:48Z",
       "merged_at": null,
       "closed_at": null,
-      "updated_at": "2026-11-28T04:27:48Z",
+      "updated_at": "2026-12-02T23:02:40Z",
       "comments": 0,
       "labels": []
     },
