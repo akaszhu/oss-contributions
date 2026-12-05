@@ -2,9 +2,56 @@
   "user": "akaszhu",
   "since": "2026-11-27",
   "query": "author:akaszhu is:pr created:>=2026-11-27 -user:akaszhu",
-  "generated_at": "2026-12-04T14:48:31Z",
-  "total": 18,
+  "generated_at": "2026-12-05T17:57:18Z",
+  "total": 21,
   "prs": [
+    {
+      "repo": "huggingface/skills",
+      "org": "huggingface",
+      "number": 322,
+      "title": "vision-trainer: forward revision, token, cache_dir and trust_remote_code when loading SAM/SAM2",
+      "url": "https://github.com/huggingface/skills/pull/322",
+      "status": "open",
+      "draft": false,
+      "created_at": "2026-12-05T15:51:23Z",
+      "merged_at": null,
+      "closed_at": null,
+      "updated_at": "2026-12-05T15:51:23Z",
+      "comments": 0,
+      "labels": []
+    },
+    {
+      "repo": "deepset-ai/haystack",
+      "org": "deepset-ai",
+      "number": 14091,
+      "title": "docs: pass model by keyword in the HybridRetriever SuperComponent example",
+      "url": "https://github.com/deepset-ai/haystack/pull/14091",
+      "status": "open",
+      "draft": true,
+      "created_at": "2026-12-05T11:47:02Z",
+      "merged_at": null,
+      "closed_at": null,
+      "updated_at": "2026-12-05T12:51:12Z",
+      "comments": 3,
+      "labels": [
+        "cla-pending"
+      ]
+    },
+    {
+      "repo": "langchain-ai/langchain-google",
+      "org": "langchain-ai",
+      "number": 2175,
+      "title": "fix(genai): stop warning about the `$defs` key in converted schemas",
+      "url": "https://github.com/langchain-ai/langchain-google/pull/2175",
+      "status": "open",
+      "draft": false,
+      "created_at": "2026-12-05T07:51:42Z",
+      "merged_at": null,
+      "closed_at": null,
+      "updated_at": "2026-12-05T07:51:59Z",
+      "comments": 0,
+      "labels": []
+    },
     {
       "repo": "run-llama/liteparse",
       "org": "run-llama",
