@@ -2,7 +2,7 @@
   "user": "akaszhu",
   "since": "2026-11-27",
   "query": "author:akaszhu is:pr created:>=2026-11-27 -user:akaszhu",
-  "generated_at": "2026-12-06T07:28:58Z",
+  "generated_at": "2026-12-06T17:51:25Z",
   "total": 22,
   "prs": [
     {
@@ -46,8 +46,8 @@
       "created_at": "2026-12-05T11:47:02Z",
       "merged_at": null,
       "closed_at": null,
-      "updated_at": "2026-12-05T12:51:12Z",
-      "comments": 3,
+      "updated_at": "2026-12-06T11:51:08Z",
+      "comments": 4,
       "labels": [
         "cla-pending"
       ]
