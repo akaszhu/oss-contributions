@@ -2,7 +2,7 @@
   "user": "akaszhu",
   "since": "2026-11-27",
   "query": "author:akaszhu is:pr created:>=2026-11-27 -user:akaszhu",
-  "generated_at": "2026-12-06T17:51:25Z",
+  "generated_at": "2026-12-07T00:12:36Z",
   "total": 22,
   "prs": [
     {
@@ -11,12 +11,12 @@
       "number": 729,
       "title": "Emit U+FFFD for unmapped composite-font glyphs instead of the raw CID (#727)",
       "url": "https://github.com/run-llama/liteparse/pull/729",
-      "status": "open",
+      "status": "merged",
       "draft": false,
       "created_at": "2026-12-06T03:50:38Z",
-      "merged_at": null,
-      "closed_at": null,
-      "updated_at": "2026-12-06T03:50:38Z",
+      "merged_at": "2026-12-06T22:04:53Z",
+      "closed_at": "2026-12-06T22:04:53Z",
+      "updated_at": "2026-12-06T22:04:53Z",
       "comments": 0,
       "labels": []
     },
