@@ -2,9 +2,24 @@
   "user": "akaszhu",
   "since": "2026-11-27",
   "query": "author:akaszhu is:pr created:>=2026-11-27 -user:akaszhu",
-  "generated_at": "2026-12-07T08:07:51Z",
-  "total": 22,
+  "generated_at": "2026-12-07T22:50:46Z",
+  "total": 23,
   "prs": [
+    {
+      "repo": "langchain-ai/docs",
+      "org": "langchain-ai",
+      "number": 8457,
+      "title": "docs(langgraph): Python compile() does not check for orphaned nodes",
+      "url": "https://github.com/langchain-ai/docs/pull/8457",
+      "status": "merged",
+      "draft": false,
+      "created_at": "2026-12-07T11:44:04Z",
+      "merged_at": "2026-12-07T14:18:53Z",
+      "closed_at": "2026-12-07T14:18:54Z",
+      "updated_at": "2026-12-07T14:18:54Z",
+      "comments": 0,
+      "labels": []
+    },
     {
       "repo": "run-llama/liteparse",
       "org": "run-llama",
@@ -41,14 +56,15 @@
       "number": 14091,
       "title": "docs: pass model by keyword in the HybridRetriever SuperComponent example",
       "url": "https://github.com/deepset-ai/haystack/pull/14091",
-      "status": "open",
+      "status": "closed",
       "draft": true,
       "created_at": "2026-12-05T11:47:02Z",
       "merged_at": null,
-      "closed_at": null,
-      "updated_at": "2026-12-06T11:51:08Z",
-      "comments": 4,
+      "closed_at": "2026-12-07T12:28:58Z",
+      "updated_at": "2026-12-07T15:58:43Z",
+      "comments": 5,
       "labels": [
+        "P1",
         "cla-pending"
       ]
     },
