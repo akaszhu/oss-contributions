@@ -2,9 +2,26 @@
   "user": "akaszhu",
   "since": "2026-11-27",
   "query": "author:akaszhu is:pr created:>=2026-11-27 -user:akaszhu",
-  "generated_at": "2026-12-08T10:54:52Z",
-  "total": 24,
+  "generated_at": "2026-12-08T23:31:51Z",
+  "total": 25,
   "prs": [
+    {
+      "repo": "langgenius/dify",
+      "org": "langgenius",
+      "number": 48063,
+      "title": "fix(api): split Markdown at headings after list-contained fenced code",
+      "url": "https://github.com/langgenius/dify/pull/48063",
+      "status": "open",
+      "draft": false,
+      "created_at": "2026-12-08T16:01:12Z",
+      "merged_at": null,
+      "closed_at": null,
+      "updated_at": "2026-12-08T16:02:38Z",
+      "comments": 0,
+      "labels": [
+        "size:L"
+      ]
+    },
     {
       "repo": "run-llama/liteparse",
       "org": "run-llama",
@@ -169,8 +186,8 @@
       "created_at": "2026-12-02T11:55:18Z",
       "merged_at": null,
       "closed_at": null,
-      "updated_at": "2026-12-02T11:55:41Z",
-      "comments": 1,
+      "updated_at": "2026-12-08T20:24:25Z",
+      "comments": 2,
       "labels": [
         "pkg:@langchain/openai"
       ]
