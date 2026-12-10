@@ -2,9 +2,47 @@
   "user": "akaszhu",
   "since": "2026-11-27",
   "query": "author:akaszhu is:pr created:>=2026-11-27 -user:akaszhu",
-  "generated_at": "2026-12-10T02:59:13Z",
-  "total": 29,
+  "generated_at": "2026-12-10T18:07:13Z",
+  "total": 31,
   "prs": [
+    {
+      "repo": "docling-project/docling-core",
+      "org": "docling-project",
+      "number": 1136,
+      "title": "fix(markdown): use HTML tags for emphasis that CommonMark cannot parse next to CJK text",
+      "url": "https://github.com/docling-project/docling-core/pull/1136",
+      "status": "open",
+      "draft": false,
+      "created_at": "2026-12-10T12:06:07Z",
+      "merged_at": null,
+      "closed_at": null,
+      "updated_at": "2026-12-10T16:21:57Z",
+      "comments": 4,
+      "labels": [
+        "bug",
+        "serialization",
+        "ai:ci-safe",
+        "ai:review-lgtm"
+      ]
+    },
+    {
+      "repo": "deepset-ai/haystack",
+      "org": "deepset-ai",
+      "number": 14166,
+      "title": "fix: raise when include_outputs_from names a component that is not in the pipeline",
+      "url": "https://github.com/deepset-ai/haystack/pull/14166",
+      "status": "open",
+      "draft": false,
+      "created_at": "2026-12-10T03:58:35Z",
+      "merged_at": null,
+      "closed_at": null,
+      "updated_at": "2026-12-10T03:58:47Z",
+      "comments": 1,
+      "labels": [
+        "topic:tests",
+        "topic:core"
+      ]
+    },
     {
       "repo": "Unstructured-IO/unstructured",
       "org": "Unstructured-IO",
@@ -246,8 +284,8 @@
       "created_at": "2026-12-02T11:55:18Z",
       "merged_at": null,
       "closed_at": null,
-      "updated_at": "2026-12-08T20:24:25Z",
-      "comments": 2,
+      "updated_at": "2026-12-10T15:47:34Z",
+      "comments": 3,
       "labels": [
         "pkg:@langchain/openai"
       ]
