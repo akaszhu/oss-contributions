@@ -2,9 +2,24 @@
   "user": "akaszhu",
   "since": "2026-11-27",
   "query": "author:akaszhu is:pr created:>=2026-11-27 -user:akaszhu",
-  "generated_at": "2026-12-12T02:30:40Z",
-  "total": 36,
+  "generated_at": "2026-12-12T18:08:43Z",
+  "total": 37,
   "prs": [
+    {
+      "repo": "docling-project/docling-jobkit",
+      "org": "docling-project",
+      "number": 312,
+      "title": "docs: state that --num-processes defaults to at most 4",
+      "url": "https://github.com/docling-project/docling-jobkit/pull/312",
+      "status": "open",
+      "draft": false,
+      "created_at": "2026-12-12T11:43:41Z",
+      "merged_at": null,
+      "closed_at": null,
+      "updated_at": "2026-12-12T11:44:16Z",
+      "comments": 2,
+      "labels": []
+    },
     {
       "repo": "docling-project/docling-serve",
       "org": "docling-project",
