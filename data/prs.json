@@ -2,7 +2,7 @@
   "user": "akaszhu",
   "since": "2026-11-27",
   "query": "author:akaszhu is:pr created:>=2026-11-27 -user:akaszhu",
-  "generated_at": "2026-12-16T08:32:04Z",
+  "generated_at": "2026-12-16T19:27:04Z",
   "total": 43,
   "prs": [
     {
@@ -407,12 +407,12 @@
       "number": 721,
       "title": "Don't read a white box border at the baseline as an underline (#717)",
       "url": "https://github.com/run-llama/liteparse/pull/721",
-      "status": "open",
+      "status": "merged",
       "draft": false,
       "created_at": "2026-12-04T11:59:39Z",
-      "merged_at": null,
-      "closed_at": null,
-      "updated_at": "2026-12-04T11:59:39Z",
+      "merged_at": "2026-12-16T16:12:18Z",
+      "closed_at": "2026-12-16T16:12:18Z",
+      "updated_at": "2026-12-16T16:12:18Z",
       "comments": 0,
       "labels": []
     },
