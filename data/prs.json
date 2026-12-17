@@ -2,9 +2,39 @@
   "user": "akaszhu",
   "since": "2026-11-27",
   "query": "author:akaszhu is:pr created:>=2026-11-27 -user:akaszhu",
-  "generated_at": "2026-12-17T01:46:55Z",
-  "total": 43,
+  "generated_at": "2026-12-17T09:46:39Z",
+  "total": 45,
   "prs": [
+    {
+      "repo": "run-llama/liteparse",
+      "org": "run-llama",
+      "number": 796,
+      "title": "fix(npm): ship the LICENSE file in the npm packages",
+      "url": "https://github.com/run-llama/liteparse/pull/796",
+      "status": "open",
+      "draft": false,
+      "created_at": "2026-12-17T07:55:46Z",
+      "merged_at": null,
+      "closed_at": null,
+      "updated_at": "2026-12-17T07:55:46Z",
+      "comments": 0,
+      "labels": []
+    },
+    {
+      "repo": "huggingface/tokenizers",
+      "org": "huggingface",
+      "number": 2883,
+      "title": "fix(python): declare the Apache-2.0 license in the package metadata",
+      "url": "https://github.com/huggingface/tokenizers/pull/2883",
+      "status": "open",
+      "draft": false,
+      "created_at": "2026-12-17T03:53:19Z",
+      "merged_at": null,
+      "closed_at": null,
+      "updated_at": "2026-12-17T03:53:19Z",
+      "comments": 0,
+      "labels": []
+    },
     {
       "repo": "run-llama/liteparse",
       "org": "run-llama",
@@ -61,8 +91,8 @@
       "created_at": "2026-12-14T15:54:15Z",
       "merged_at": "2026-12-16T07:28:48Z",
       "closed_at": "2026-12-16T07:28:48Z",
-      "updated_at": "2026-12-16T07:28:48Z",
-      "comments": 1,
+      "updated_at": "2026-12-17T03:44:36Z",
+      "comments": 2,
       "labels": []
     },
     {
@@ -319,7 +349,7 @@
       "created_at": "2026-12-08T03:54:19Z",
       "merged_at": null,
       "closed_at": null,
-      "updated_at": "2026-12-16T20:19:44Z",
+      "updated_at": "2026-12-17T03:46:50Z",
       "comments": 0,
       "labels": []
     },
