@@ -2,9 +2,24 @@
   "user": "akaszhu",
   "since": "2026-11-27",
   "query": "author:akaszhu is:pr created:>=2026-11-27 -user:akaszhu",
-  "generated_at": "2026-12-20T04:57:12Z",
-  "total": 57,
+  "generated_at": "2026-12-20T12:12:20Z",
+  "total": 58,
   "prs": [
+    {
+      "repo": "run-llama/liteparse",
+      "org": "run-llama",
+      "number": 821,
+      "title": "fix: mirror back brackets stored as their mirrored glyphs in right-to-left lines (Chrome PDFs)",
+      "url": "https://github.com/run-llama/liteparse/pull/821",
+      "status": "open",
+      "draft": false,
+      "created_at": "2026-12-20T07:59:21Z",
+      "merged_at": null,
+      "closed_at": null,
+      "updated_at": "2026-12-20T07:59:21Z",
+      "comments": 0,
+      "labels": []
+    },
     {
       "repo": "run-llama/llama-agents",
       "org": "run-llama",
