@@ -2,9 +2,24 @@
   "user": "akaszhu",
   "since": "2026-11-27",
   "query": "author:akaszhu is:pr created:>=2026-11-27 -user:akaszhu",
-  "generated_at": "2026-12-21T22:39:06Z",
-  "total": 64,
+  "generated_at": "2026-12-22T06:42:43Z",
+  "total": 65,
   "prs": [
+    {
+      "repo": "docling-project/docling-jobkit",
+      "org": "docling-project",
+      "number": 323,
+      "title": "fix(rq): prevent RQ job timeouts from being swallowed as SUCCESS",
+      "url": "https://github.com/docling-project/docling-jobkit/pull/323",
+      "status": "open",
+      "draft": false,
+      "created_at": "2026-12-22T03:57:29Z",
+      "merged_at": null,
+      "closed_at": null,
+      "updated_at": "2026-12-22T04:03:31Z",
+      "comments": 2,
+      "labels": []
+    },
     {
       "repo": "langchain-ai/langchain-aws",
       "org": "langchain-ai",
@@ -26,14 +41,16 @@
       "number": 1512,
       "title": "fix(azure-ai): keep AzureAIProjectToolbox token refresh off async event loop",
       "url": "https://github.com/langchain-ai/langchain-azure/pull/1512",
-      "status": "open",
+      "status": "merged",
       "draft": false,
       "created_at": "2026-12-21T12:17:53Z",
-      "merged_at": null,
-      "closed_at": null,
-      "updated_at": "2026-12-21T12:17:53Z",
+      "merged_at": "2026-12-22T01:18:04Z",
+      "closed_at": "2026-12-22T01:18:04Z",
+      "updated_at": "2026-12-22T01:18:04Z",
       "comments": 0,
-      "labels": []
+      "labels": [
+        "langchain-azure-ai"
+      ]
     },
     {
       "repo": "docling-project/docling-pdf",
@@ -151,7 +168,7 @@
       "created_at": "2026-12-19T15:58:01Z",
       "merged_at": null,
       "closed_at": null,
-      "updated_at": "2026-12-21T03:16:05Z",
+      "updated_at": "2026-12-22T03:58:41Z",
       "comments": 0,
       "labels": [
         "langchain-azure-cosmosdb"
@@ -560,12 +577,12 @@
       "number": 4920,
       "title": "fix(sorting): use a stable sort in XY-cut so tied boxes keep a deterministic order",
       "url": "https://github.com/Unstructured-IO/unstructured/pull/4920",
-      "status": "open",
+      "status": "merged",
       "draft": false,
       "created_at": "2026-12-09T12:10:44Z",
-      "merged_at": null,
-      "closed_at": null,
-      "updated_at": "2026-12-10T23:31:10Z",
+      "merged_at": "2026-12-22T04:37:32Z",
+      "closed_at": "2026-12-22T04:37:32Z",
+      "updated_at": "2026-12-22T04:37:32Z",
       "comments": 0,
       "labels": []
     },
