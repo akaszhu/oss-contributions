@@ -2,9 +2,24 @@
   "user": "akaszhu",
   "since": "2026-11-27",
   "query": "author:akaszhu is:pr created:>=2026-11-27 -user:akaszhu",
-  "generated_at": "2026-12-23T13:45:41Z",
-  "total": 70,
+  "generated_at": "2026-12-23T20:40:32Z",
+  "total": 71,
   "prs": [
+    {
+      "repo": "langchain-ai/deepagentsjs",
+      "org": "langchain-ai",
+      "number": 1184,
+      "title": "fix(acp): scope permission cache by target and clear on /clear",
+      "url": "https://github.com/langchain-ai/deepagentsjs/pull/1184",
+      "status": "open",
+      "draft": false,
+      "created_at": "2026-12-23T15:57:26Z",
+      "merged_at": null,
+      "closed_at": null,
+      "updated_at": "2026-12-23T15:58:47Z",
+      "comments": 3,
+      "labels": []
+    },
     {
       "repo": "langchain-ai/deepagentsjs",
       "org": "langchain-ai",
