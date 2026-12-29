@@ -2,7 +2,7 @@
   "user": "akaszhu",
   "since": "2026-11-27",
   "query": "author:akaszhu is:pr created:>=2026-11-27 -user:akaszhu",
-  "generated_at": "2026-12-29T07:03:21Z",
+  "generated_at": "2026-12-29T17:14:48Z",
   "total": 81,
   "prs": [
     {
@@ -432,8 +432,8 @@
       "created_at": "2026-12-19T12:04:01Z",
       "merged_at": null,
       "closed_at": null,
-      "updated_at": "2026-12-24T12:26:55Z",
-      "comments": 4,
+      "updated_at": "2026-12-29T12:27:08Z",
+      "comments": 5,
       "labels": [
         "integration:ollama",
         "cla-pending"
